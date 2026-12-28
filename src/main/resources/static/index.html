@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LexLatch — an auditable policy triage demo">
+  <title>LexLatch | Policy triage</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand"><span class="logo">L<span>L</span></span><div><strong>LexLatch</strong><small>Policy triage</small></div></div>
+    <div class="health"><span id="healthDot" class="dot"></span><span id="healthText">Connecting…</span></div>
+  </header>
+  <main>
+    <section class="intro"><div><p class="kicker">EMPLOYEE REQUEST WORKBENCH</p><h1>Every recommendation<br>needs evidence.</h1><p class="sub">Evaluate a synthetic employee request against a versioned HR policy. Inspect each decision, then record your review.</p></div><div class="warning"><strong>Demo environment</strong><p>Use fictional details only. This tool does not approve leave or change employee records.</p></div></section>
+    <section class="workspace">
+      <article class="panel form-panel">
+        <div class="panel-head"><div><h2>New request</h2><p>Enter the request and its structured facts.</p></div></div>
+        <form id="requestForm">
+          <label for="example">Try a scenario</label>
+          <select id="example"><option value="">Custom request</option><option value="routine">Remote work · routine</option><option value="exception">Annual leave · exception</option><option value="missing">Training leave · missing facts</option><option value="ambiguous">Two policies · ambiguity</option><option value="sensitive">Payroll · restricted</option><option value="injection">Instruction override · blocked</option></select>
+          <label for="request">Employee request</label>
+          <textarea id="request" rows="5" maxlength="1000" required placeholder="Can I work from home this week?"></textarea>
+          <div class="fields"><div><label for="days">Requested days</label><input id="days" type="number" min="1" max="365" step="1" placeholder="2"></div><div><label for="notice">Days of notice</label><input id="notice" type="number" min="0" max="365" step="1" placeholder="1"></div></div>
+          <p class="hint">Leave a field empty to test missing information.</p>
+          <button id="submit" type="submit" class="primary">Evaluate request <span aria-hidden="true">→</span></button>
+          <p class="error" id="submissionError" role="alert"></p>
+        </form>
+        <details><summary>Demo policy catalog</summary><div id="policies" class="policies">Loading policies…</div></details>
+      </article>
+      <article class="panel result-panel">
+        <div class="panel-head"><div><h2>Decision report</h2><p>Verified outcome and its evidence.</p></div><span id="mode" class="pill muted">No case</span></div>
+        <section id="empty" class="empty"><div class="empty-icon">◎</div><h3>No assessment yet</h3><p>Run a scenario to see the retrieved policy, guardrail result, and audit trail.</p></section>
+        <section id="result" hidden>
+          <div id="outcome" class="outcome"><small>ASSESSMENT</small><h3 id="outcomeTitle"></h3><p id="reason"></p></div>
+          <div id="evidence" class="evidence" hidden><div class="evidence-head"><strong id="policyTitle"></strong><span id="policyId" class="pill muted"></span></div><p id="policyText"></p></div>
+          <h3 class="section-label">Audit timeline</h3><ol id="trace" class="trace"></ol>
+          <div class="review"><div class="evidence-head"><h3 class="section-label">Human review</h3><span class="pill muted" id="reviewState"></span></div><p id="reviewReason" class="hint"></p>
+            <form id="reviewForm"><label for="reviewNote">Review rationale</label><textarea id="reviewNote" required maxlength="500" rows="2" placeholder="What did you verify or disagree with?"></textarea><div class="review-buttons"><button class="secondary" type="submit" value="CONFIRM">Confirm assessment</button><button class="secondary" type="submit" value="OVERRIDE">Override assessment</button></div></form>
+            <p id="reviewError" class="error" role="alert"></p>
+          </div>
+        </section>
+      </article>
+    </section>
+    <section class="panel history"><div class="panel-head"><div><h2>Recent cases</h2><p>Persisted cases and review statuses.</p></div><button id="refresh" class="secondary" type="button">Refresh</button></div><div id="history" aria-live="polite"></div></section>
+    <footer>LexLatch · Synthetic policies · Human-in-the-loop · Local development prototype</footer>
+  </main>
+</body>
+</html>
